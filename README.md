@@ -1,6 +1,10 @@
-# Secure Password Generator 🔐
+# 🛡️ Password Generator
 
-A beginner-friendly desktop password generator built with Python and Tkinter. It uses Python's `secrets` module to generate passwords with lowercase and uppercase letters, numbers, and special characters.
+Forge unbreakable digital armor in one click.
+
+No more weak passwords. Only pure chaos and strength. 🔥💻
+
+A beginner-friendly password generator with desktop, CLI, and web interfaces. It uses Python's `secrets` module to generate passwords with lowercase and uppercase letters, numbers, and special characters.
 
 ## Features
 
