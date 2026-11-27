@@ -12,6 +12,10 @@ No more weak passwords. Only pure chaos and strength. 🔥💻
 
 A beginner-friendly password generator with desktop, CLI, and web interfaces. It uses Python's `secrets` module to generate passwords with lowercase and uppercase letters, numbers, and special characters.
 
+## Live Demo
+
+Try the [RED//LOCK Password Generator](https://nadeeem-exe.github.io/PassWord-Generator/), hosted on GitHub Pages. Passwords are generated locally in your browser and are not sent to a server.
+
 ## Features
 
 - Password lengths from 8 to 64 characters

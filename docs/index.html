@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080507" />
+  <title>RED//LOCK — Password Generator</title>
+  <link rel="icon" type="image/svg+xml" href="red-lock.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="logo.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="scanlines"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Red Lock home">
+        <span class="brand-mark"><img src="red-lock.svg" alt="" /></span>
+        <span>RED<span class="brand-slash">//</span>LOCK</span>
+      </a>
+      <div class="system-status"><i></i> SYSTEM ONLINE <span class="status-divider">|</span> LOCAL GENERATION</div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> GENERATE · STRENGTHEN · SECURE</p>
+        <h1>PASSWORD<br><span>GENERATOR</span></h1>
+        <p class="hero-subtitle">Create strong credentials. Keep control of your security.</p>
+        <div class="hero-tags"><span>NO ACCOUNT</span><span>NO STORAGE</span><span>INSTANT</span></div>
+      </div>
+      <div class="lock-scene" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="lock-shackle"></div>
+        <div class="lock-body">
+          <div class="lock-bolt bolt-a"></div><div class="lock-bolt bolt-b"></div>
+          <div class="lock-eye"><div class="eye-core"></div><div class="eye-glint"></div></div>
+          <div class="lock-slot"></div>
+        </div>
+        <div class="lock-base"></div>
+        <span class="scene-cross cross-a">+</span><span class="scene-cross cross-b">+</span>
+      </div>
+    </section>
+
+    <section class="generator-panel">
+      <div class="panel-heading"><span class="panel-icon">⌑</span><span>SECURE PASSWORD CONSOLE</span><span class="panel-code">ENCRYPTION // ACTIVE</span></div>
+      <div class="password-row">
+        <div class="password-label"><span class="mini-lock">▣</span><span>YOUR PASSWORD</span></div>
+        <output id="passwordOutput" class="password-output" aria-live="polite">X7f!qP9#mK2$vB</output>
+        <button id="copyBtn" class="copy-btn" type="button"><span class="copy-symbol">▢</span> COPY</button>
+        <button id="refreshBtn" class="icon-btn" type="button" aria-label="Generate another password" title="Generate another password">↻</button>
+      </div>
+
+      <div class="controls-grid">
+        <section class="control-card length-card">
+          <div class="card-title"><span class="red-icon">⌘</span> PASSWORD LENGTH <strong id="lengthValue">16</strong></div>
+          <input id="lengthSlider" class="range" type="range" min="8" max="64" value="16" />
+          <div class="range-labels"><span>08 CHARACTERS</span><span>64 CHARACTERS</span></div>
+        </section>
+        <section class="control-card">
+          <div class="card-title"><span class="red-icon">◈</span> CHARACTER MODULES</div>
+          <div class="toggle-grid">
+            <label class="toggle-option"><span class="letter">A</span><span>UPPERCASE<small>A–Z</small></span><input type="checkbox" id="uppercase" checked><i></i></label>
+            <label class="toggle-option"><span class="letter lower">a</span><span>LOWERCASE<small>a–z</small></span><input type="checkbox" id="lowercase" checked><i></i></label>
+            <label class="toggle-option"><span class="letter number">123</span><span>NUMBERS<small>0–9</small></span><input type="checkbox" id="numbers" checked><i></i></label>
+            <label class="toggle-option"><span class="letter symbol">✳</span><span>SYMBOLS<small>! @ # $ %</small></span><input type="checkbox" id="symbols" checked><i></i></label>
+          </div>
+        </section>
+      </div>
+
+      <div class="bottom-grid">
+        <section class="strength-card">
+          <div class="card-title"><span class="red-icon">▥</span> PASSWORD STRENGTH</div>
+          <div class="strength-track"><span id="strengthFill"></span></div>
+          <div class="strength-meta"><span id="strengthText">STRONG</span><span id="entropyText">GOOD ENTROPY</span></div>
+        </section>
+        <button id="generateBtn" class="generate-btn" type="button">
+          <span class="button-sparks">»</span><span class="bolt">ϟ</span><span>GENERATE PASSWORD</span><span class="button-sparks">«</span>
+        </button>
+      </div>
+      <p id="message" class="message" role="status">Ready. Your password is generated locally in this browser.</p>
+    </section>
+
+    <footer class="footer">
+      <div><b>◈</b> LOCAL GENERATION</div><div><b>⌑</b> NO DATA STORED</div><div><b>ϟ</b> INSTANT OUTPUT</div><div><b>◆</b> YOUR SECURITY FIRST</div>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
