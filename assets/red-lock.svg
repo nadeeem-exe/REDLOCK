@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <title>RED//LOCK cyberpunk password generator logo</title>
+  <defs>
+    <linearGradient id="shackle" x1="80" y1="48" x2="176" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF7891"/>
+      <stop offset=".5" stop-color="#FF173D"/>
+      <stop offset="1" stop-color="#A80B2B"/>
+    </linearGradient>
+    <linearGradient id="body" x1="66" y1="100" x2="190" y2="218" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#571323"/>
+      <stop offset=".55" stop-color="#19090F"/>
+      <stop offset="1" stop-color="#3D0C1A"/>
+    </linearGradient>
+    <radialGradient id="eye" cx="0" cy="0" r="1" gradientTransform="matrix(0 35 -35 0 128 150)" gradientUnits="userSpaceOnUse">
+      <stop offset=".08" stop-color="#FFF1F4"/>
+      <stop offset=".2" stop-color="#FF315C"/>
+      <stop offset=".54" stop-color="#65091F"/>
+      <stop offset=".72" stop-color="#16070C"/>
+      <stop offset=".82" stop-color="#FF315C"/>
+      <stop offset="1" stop-color="#22070E"/>
+    </radialGradient>
+    <filter id="glow" x="0" y="0" width="256" height="256" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+  <circle cx="128" cy="128" r="108" stroke="#FF173D" stroke-dasharray="3 12" stroke-linecap="round" stroke-opacity=".48" stroke-width="2"/>
+  <path d="M82 106V78a46 46 0 0 1 92 0v28" stroke="#FF173D" stroke-linecap="round" stroke-width="26" opacity=".48" filter="url(#glow)"/>
+  <path d="M82 106V78a46 46 0 0 1 92 0v28" stroke="url(#shackle)" stroke-linecap="round" stroke-width="17"/>
+  <rect x="54" y="98" width="148" height="126" rx="22" fill="url(#body)" stroke="#FF315C" stroke-width="5"/>
+  <path d="M68 113h120M68 209h120" stroke="#FF7891" stroke-opacity=".34" stroke-width="2"/>
+  <circle cx="128" cy="151" r="38" fill="#FF173D" opacity=".42" filter="url(#glow)"/>
+  <circle cx="128" cy="151" r="31" fill="url(#eye)" stroke="#FF5473" stroke-width="3"/>
+  <circle cx="128" cy="151" r="8" fill="#FFF6F8"/>
+  <circle cx="125" cy="148" r="3" fill="#FFF"/>
+  <path d="m122 184 6 8 6-8" stroke="#FF7891" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <circle cx="70" cy="117" r="4" fill="#FFB2C0"/>
+  <circle cx="186" cy="117" r="4" fill="#FFB2C0"/>
+  <path d="m35 78 7 3-7 3-3 7-3-7-7-3 7-3 3-7 3 7Zm190 101 7 3-7 3-3 7-3-7-7-3 7-3 3-7 3 7Z" fill="#FF5473"/>
+</svg>
