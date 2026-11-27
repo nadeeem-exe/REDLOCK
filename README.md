@@ -1,9 +1,5 @@
 # 🛡️ Password Generator
 
-<p align="center">
-  <img src="assets/red-lock.svg" alt="RED//LOCK cyberpunk password generator logo" width="180" />
-</p>
-
 Forge unbreakable digital armor in one click.
 
 No more weak passwords. Only pure chaos and strength. 🔥💻
