@@ -1,10 +1,4 @@
-# 🛡️ Password Generator
-
-<p align="center">
-  <img src="red-lock.svg" alt="RED//LOCK neon lock logo" width="180" />
-</p>
-
-## RED//LOCK
+<h1><img src="red-lock-icon.png" alt="" width="48" height="48" /> RED//LOCK</h1>
 
 Forge unbreakable digital armor in one click.
 
@@ -14,7 +8,7 @@ A beginner-friendly password generator with desktop, CLI, and web interfaces. It
 
 ## Live Demo
 
-Try the [RED//LOCK Password Generator](https://nadeeem-exe.github.io/PassWord-Generator/), hosted on GitHub Pages. Passwords are generated locally in your browser and are not sent to a server.
+Try the [RED//LOCK Password Generator](https://nadeeem-exe.github.io/REDLOCK/), hosted on GitHub Pages. Passwords are generated locally in your browser and are not sent to a server.
 
 ## Features
 
