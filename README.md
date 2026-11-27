@@ -10,6 +10,8 @@ A beginner-friendly password generator with desktop, CLI, and web interfaces. It
 
 Try the [RED//LOCK Password Generator](https://nadeeem-exe.github.io/REDLOCK/), hosted on GitHub Pages. Passwords are generated locally in your browser and are not sent to a server.
 
+Source: [single-file HTML app](docs/index.html).
+
 ## Features
 
 - Password lengths from 8 to 64 characters

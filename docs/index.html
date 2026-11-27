@@ -5,24 +5,768 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#080507" />
   <title>RED//LOCK — Password Generator</title>
-  <link rel="icon" type="image/svg+xml" href="red-lock.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="logo.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080507;
+      --panel: #10090d;
+      --red: #ff173d;
+      --hot: #ff315c;
+      --muted: #a99ca2;
+      --line: rgba(255, 36, 75, 0.42);
+      --glow: 0 0 12px rgba(255, 23, 61, 0.55), 0 0 32px rgba(255, 23, 61, 0.2);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 18% 20%, #260710 0, transparent 35%),
+                  radial-gradient(ellipse at 88% 70%, #1b060d 0, transparent 36%),
+                  var(--bg);
+      color: #f6edf0;
+      font-family: 'Rajdhani', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .ambient {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.16;
+      pointer-events: none;
+    }
+    .ambient-one {
+      background: #f00038;
+      top: 10%;
+      left: -180px;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .ambient-two {
+      background: #9b001f;
+      right: -180px;
+      bottom: 0;
+      animation: drift 15s ease-in-out infinite alternate-reverse;
+    }
+
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0.12;
+      background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(255,255,255,0.07) 4px, transparent 5px);
+      mix-blend-mode: screen;
+    }
+
+    .app-shell {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== TOPBAR ===== */
+    .topbar {
+      height: 72px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      text-decoration: none;
+      font: 700 16px 'Orbitron', sans-serif;
+      letter-spacing: 2px;
+    }
+    .brand-slash { color: var(--red); }
+
+    .brand-mark {
+      width: 36px;
+      height: 40px;
+    }
+    .brand-mark svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .system-status {
+      font: 11px 'Share Tech Mono', monospace;
+      color: #c8b9bf;
+      letter-spacing: 1.5px;
+    }
+    .system-status i {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: #39f6a0;
+      border-radius: 50%;
+      margin-right: 8px;
+      box-shadow: 0 0 10px #39f6a0;
+      animation: pulse 1.5s infinite;
+    }
+    .status-divider {
+      color: var(--red);
+      margin: 0 10px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 275px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 38%;
+      height: 1px;
+      background: var(--red);
+      box-shadow: var(--glow);
+    }
+
+    .hero-copy {
+      padding: 30px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      font: 11px 'Share Tech Mono', monospace;
+      letter-spacing: 2px;
+      color: #d7c6cc;
+    }
+    .eyebrow-line {
+      display: inline-block;
+      width: 28px;
+      height: 2px;
+      background: var(--red);
+      vertical-align: middle;
+      margin-right: 9px;
+      box-shadow: var(--glow);
+    }
+
+    h1 {
+      font: 800 clamp(36px, 6vw, 68px)/.95 'Orbitron', sans-serif;
+      letter-spacing: -2px;
+      margin: 16px 0 12px;
+      text-shadow: 0 0 18px rgba(255,255,255,0.13);
+    }
+    h1 span {
+      color: var(--red);
+      text-shadow: 0 0 20px rgba(255,23,61,0.5);
+      animation: titleFlicker 6s infinite;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: #c7b7be;
+      margin: 0 0 17px;
+    }
+
+    .hero-tags {
+      display: flex;
+      gap: 9px;
+    }
+    .hero-tags span {
+      font: 10px 'Share Tech Mono', monospace;
+      letter-spacing: 1px;
+      color: #ff8da2;
+      border: 1px solid rgba(255,23,61,0.4);
+      padding: 5px 9px;
+      background: rgba(255,23,61,0.06);
+    }
+
+    /* Lock Scene */
+    .lock-scene {
+      width: 270px;
+      height: 240px;
+      position: absolute;
+      right: 8%;
+      top: 16px;
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 0 16px rgba(255,0,48,0.45));
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .orbit {
+      position: absolute;
+      border: 1px solid rgba(255,28,67,0.35);
+      border-radius: 50%;
+      transform: rotate(-22deg);
+    }
+    .orbit-a {
+      width: 230px;
+      height: 175px;
+      animation: spin 18s linear infinite;
+    }
+    .orbit-b {
+      width: 195px;
+      height: 215px;
+      border-style: dashed;
+      animation: spin 26s linear infinite reverse;
+    }
+
+    .lock-shackle {
+      position: absolute;
+      top: 17px;
+      width: 104px;
+      height: 112px;
+      border: 10px solid #8c283e;
+      border-bottom: 0;
+      border-radius: 60px 60px 0 0;
+      box-shadow: inset 0 0 12px #ff617e, 0 0 12px var(--red);
+      background: linear-gradient(90deg, #250811, #d23a59, #280811);
+      z-index: 1;
+    }
+
+    .lock-body {
+      position: absolute;
+      top: 103px;
+      width: 158px;
+      height: 112px;
+      border: 2px solid #ff4267;
+      border-radius: 15px 15px 20px 20px;
+      background: linear-gradient(135deg, #42101d, #16080e 50%, #4a0b1b);
+      box-shadow: inset 0 0 24px #a20b2c, 0 0 20px rgba(255,23,61,0.5);
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .lock-eye {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      margin-top: 16px;
+      border: 3px solid #ff4167;
+      background: radial-gradient(circle, #ffb2c0 0 5%, #ff1748 12% 23%, #260610 26% 48%, #c9153e 51% 56%, #12070b 60%);
+      box-shadow: 0 0 12px #ff1748, 0 0 28px #ff1748;
+      animation: eyePulse 2s infinite;
+      position: relative;
+    }
+    .eye-core {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #fff;
+      margin: 19px auto;
+      box-shadow: 0 0 12px #fff;
+    }
+
+    .lock-slot {
+      width: 17px;
+      height: 22px;
+      border: 3px solid #f14b6b;
+      border-radius: 10px 10px 3px 3px;
+      margin-top: 8px;
+      opacity: 0.7;
+    }
+
+    .lock-bolt {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff9aae;
+      box-shadow: 0 0 6px var(--red);
+      top: 10px;
+    }
+    .bolt-a { left: 12px; }
+    .bolt-b { right: 12px; }
+
+    .lock-base {
+      position: absolute;
+      bottom: 9px;
+      width: 205px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ff1748;
+      filter: blur(13px);
+      opacity: 0.7;
+    }
+
+    .scene-cross {
+      position: absolute;
+      color: #ff4769;
+      font: 20px monospace;
+      animation: pulse 2s infinite;
+    }
+    .cross-a { top: 36px; right: 15px; }
+    .cross-b { bottom: 32px; left: 13px; }
+
+    /* ===== GENERATOR PANEL ===== */
+    .generator-panel {
+      margin: 24px 0 18px;
+      padding: 18px;
+      background: linear-gradient(145deg, rgba(25,10,16,0.96), rgba(10,7,10,0.96));
+      border: 1px solid var(--line);
+      box-shadow: 0 0 0 4px rgba(255,23,61,0.035), 0 15px 45px rgba(0,0,0,0.35);
+      position: relative;
+    }
+    .generator-panel::before,
+    .generator-panel::after {
+      content: "";
+      position: absolute;
+      width: 40px;
+      height: 3px;
+      background: var(--red);
+      box-shadow: var(--glow);
+      top: -1px;
+    }
+    .generator-panel::before { left: 20px; }
+    .generator-panel::after { right: 20px; }
+
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 11px 'Share Tech Mono', monospace;
+      letter-spacing: 1.8px;
+      color: #f7dfe5;
+      margin-bottom: 14px;
+    }
+    .panel-icon { font-size: 20px; color: var(--red); }
+    .panel-code { margin-left: auto; color: #ff6682; font-size: 10px; }
+
+    .password-row {
+      display: grid;
+      grid-template-columns: 145px minmax(0, 1fr) 100px 48px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .password-label {
+      font: 11px 'Share Tech Mono', monospace;
+      color: #c6b5bc;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .mini-lock { font-size: 22px; color: var(--red); }
+
+    .password-output {
+      min-width: 0;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      background: #080609;
+      border: 1px solid #e52b50;
+      box-shadow: inset 0 0 18px rgba(255,23,61,0.12), 0 0 12px rgba(255,23,61,0.15);
+      font: 600 clamp(16px, 2.6vw, 27px) 'Share Tech Mono', monospace;
+      letter-spacing: 2px;
+      overflow-wrap: anywhere;
+      text-align: center;
+      transition: 0.25s;
+    }
+    .password-output.flash { animation: outputFlash 0.45s; }
+
+    .copy-btn, .icon-btn {
+      height: 48px;
+      border: 1px solid #ff315c;
+      background: rgba(255,23,61,0.08);
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      font: 600 12px 'Orbitron', sans-serif;
+    }
+    .copy-btn:hover, .icon-btn:hover {
+      background: var(--red);
+      box-shadow: var(--glow);
+      transform: translateY(-2px);
+    }
+    .copy-symbol { font-size: 20px; margin-right: 5px; }
+    .icon-btn { font-size: 29px; color: #ff5a79; }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.5fr;
+      gap: 12px;
+      margin-top: 13px;
+    }
+
+    .control-card, .strength-card {
+      border: 1px solid rgba(255,44,81,0.32);
+      background: rgba(5,4,7,0.55);
+      padding: 15px;
+    }
+
+    .card-title {
+      font: 11px 'Share Tech Mono', monospace;
+      letter-spacing: 1.2px;
+      color: #eadde1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+    .card-title strong {
+      font: 700 20px 'Orbitron', sans-serif;
+      color: #fff;
+      margin-left: auto;
+    }
+    .red-icon { font-size: 19px; color: var(--red); }
+
+    .range {
+      width: 100%;
+      appearance: none;
+      height: 5px;
+      background: linear-gradient(90deg, var(--red), #5a2635);
+      border-radius: 10px;
+      outline: none;
+      cursor: pointer;
+    }
+    .range::-webkit-slider-thumb {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      border: 4px solid var(--red);
+      box-shadow: 0 0 13px var(--red);
+      transition: 0.2s;
+    }
+    .range::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      color: #9f8c94;
+      font: 10px 'Share Tech Mono', monospace;
+      margin-top: 9px;
+    }
+
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .toggle-option {
+      min-height: 63px;
+      border: 1px solid rgba(255,44,81,0.32);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      position: relative;
+      cursor: pointer;
+      background: rgba(255,23,61,0.025);
+      transition: 0.2s;
+    }
+    .toggle-option:hover {
+      border-color: var(--red);
+      background: rgba(255,23,61,0.09);
+    }
+    .toggle-option .letter {
+      font: 700 23px 'Orbitron', sans-serif;
+      color: var(--red);
+      min-width: 25px;
+    }
+    .toggle-option .letter.lower { font-size: 26px; }
+    .toggle-option .letter.number { font-size: 14px; }
+    .toggle-option .letter.symbol { font-size: 23px; }
+    .toggle-option span:nth-child(2) {
+      font: 10px 'Share Tech Mono', monospace;
+      letter-spacing: 0.3px;
+    }
+    .toggle-option small {
+      display: block;
+      color: #9f8c94;
+      font-size: 10px;
+      margin-top: 3px;
+    }
+    .toggle-option input { position: absolute; opacity: 0; }
+    .toggle-option i {
+      margin-left: auto;
+      flex: none;
+      width: 27px;
+      height: 14px;
+      border-radius: 12px;
+      background: #49313a;
+      position: relative;
+      transition: 0.2s;
+    }
+    .toggle-option i::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #c2aeb5;
+      left: 2px;
+      top: 2px;
+      transition: 0.2s;
+    }
+    .toggle-option input:checked + i {
+      background: #a90d31;
+      box-shadow: 0 0 9px rgba(255,23,61,0.45);
+    }
+    .toggle-option input:checked + i::after {
+      left: 15px;
+      background: #fff;
+      box-shadow: 0 0 6px #fff;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .strength-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .strength-card .card-title { margin-bottom: 13px; }
+
+    .strength-track {
+      height: 9px;
+      background: #38232b;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .strength-track span {
+      display: block;
+      height: 100%;
+      width: 75%;
+      background: linear-gradient(90deg, #ff173d, #ffb52e, #2df59a);
+      box-shadow: 0 0 12px #ff315c;
+      transition: width 0.35s ease;
+    }
+
+    .strength-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font: 10px 'Share Tech Mono', monospace;
+      color: #c5b4bb;
+    }
+    .strength-meta span:first-child { color: #48f4a0; }
+
+    .generate-btn {
+      border: 1px solid #ff315c;
+      background: linear-gradient(100deg, rgba(255,23,61,0.2), rgba(255,23,61,0.06));
+      color: #fff;
+      min-height: 84px;
+      font: 700 clamp(12px, 1.5vw, 16px) 'Orbitron', sans-serif;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 8px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 20px rgba(255,23,61,0.1), 0 0 14px rgba(255,23,61,0.15);
+      transition: 0.25s;
+    }
+    .generate-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-110%);
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,0.18), transparent);
+      transition: transform 0.65s;
+    }
+    .generate-btn:hover::before { transform: translateX(110%); }
+    .generate-btn:hover {
+      box-shadow: var(--glow);
+      background: rgba(255,23,61,0.2);
+      transform: translateY(-2px);
+    }
+    .generate-btn:active { transform: scale(0.985); }
+    .generate-btn.loading .bolt { animation: spin 0.5s linear infinite; }
+
+    .bolt {
+      font-size: 30px;
+      color: var(--red);
+      text-shadow: 0 0 12px var(--red);
+    }
+    .button-sparks {
+      font-size: 22px;
+      color: var(--red);
+    }
+
+    .message {
+      min-height: 17px;
+      margin: 10px 0 0;
+      text-align: center;
+      color: #a997a0;
+      font: 10px 'Share Tech Mono', monospace;
+    }
+    .message.success { color: #61f4a6; }
+    .message.error { color: #ff7791; }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 5px 24px;
+      color: #a998a0;
+      font: 10px 'Share Tech Mono', monospace;
+      letter-spacing: 0.5px;
+    }
+    .footer b {
+      color: var(--red);
+      font-size: 15px;
+      margin-right: 6px;
+    }
+
+    .glitch { animation: glitch 0.3s; }
+
+    /* Animations */
+    @keyframes pulse { 50% { opacity: 0.45; } }
+    @keyframes float { 50% { transform: translateY(-9px); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes eyePulse {
+      50% {
+        box-shadow: 0 0 22px #ff1748, 0 0 42px #ff1748;
+        filter: brightness(1.35);
+      }
+    }
+    @keyframes drift {
+      to { transform: translate(90px, -40px) scale(1.2); }
+    }
+    @keyframes titleFlicker {
+      0%, 96%, 100% { opacity: 1; }
+      97% { opacity: 0.65; }
+      98% { opacity: 1; }
+      99% { opacity: 0.8; }
+    }
+    @keyframes outputFlash {
+      0% { box-shadow: inset 0 0 18px rgba(255,23,61,0.12); }
+      50% { box-shadow: inset 0 0 35px rgba(255,23,61,0.55), 0 0 25px rgba(255,23,61,0.55); }
+      100% { box-shadow: inset 0 0 18px rgba(255,23,61,0.12); }
+    }
+    @keyframes glitch {
+      0% { transform: translate(0); }
+      25% { transform: translate(2px, -1px); }
+      50% { transform: translate(-2px, 1px); }
+      75% { transform: translate(1px, 0); }
+      100% { transform: translate(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero { min-height: 245px; }
+      .lock-scene {
+        right: -48px;
+        opacity: 0.48;
+        transform: scale(0.8);
+      }
+      .hero-copy { max-width: 75%; }
+      .controls-grid, .bottom-grid { grid-template-columns: 1fr; }
+      .password-row { grid-template-columns: 1fr 74px 42px; }
+      .password-label { grid-column: 1 / -1; }
+      .password-output { min-height: 56px; }
+      .copy-btn { font-size: 10px; }
+      .toggle-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer { flex-wrap: wrap; justify-content: flex-start; }
+      .footer div { width: 45%; }
+      .panel-code { font-size: 8px; }
+      .generator-panel { padding: 13px; }
+    }
+
+    @media (max-width: 430px) {
+      .app-shell { width: calc(100% - 22px); }
+      .topbar { height: 60px; }
+      .system-status { font-size: 8px; letter-spacing: 0.5px; }
+      .hero { min-height: 225px; }
+      h1 { font-size: 35px; }
+      .hero-subtitle { font-size: 15px; }
+      .lock-scene { right: -90px; opacity: 0.3; }
+      .hero-copy { max-width: 100%; }
+      .password-output { font-size: 15px; letter-spacing: 1px; }
+      .panel-heading { font-size: 9px; }
+      .toggle-option { padding: 7px 5px; }
+      .toggle-option span:nth-child(2) { font-size: 9px; }
+      .button-sparks { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
   <div class="scanlines"></div>
+
   <main class="app-shell">
     <header class="topbar">
       <a class="brand" href="#" aria-label="Red Lock home">
-        <span class="brand-mark"><img src="red-lock.svg" alt="" /></span>
+        <span class="brand-mark">
+          <!-- Inline SVG Logo -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+            <defs>
+              <linearGradient id="shackle" x1="80" y1="48" x2="176" y2="112" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF7891"/>
+                <stop offset=".5" stop-color="#FF173D"/>
+                <stop offset="1" stop-color="#A80B2B"/>
+              </linearGradient>
+              <linearGradient id="body" x1="66" y1="100" x2="190" y2="218" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#571323"/>
+                <stop offset=".55" stop-color="#19090F"/>
+                <stop offset="1" stop-color="#3D0C1A"/>
+              </linearGradient>
+              <radialGradient id="eye" cx="0" cy="0" r="1" gradientTransform="matrix(0 35 -35 0 128 150)" gradientUnits="userSpaceOnUse">
+                <stop offset=".08" stop-color="#FFF1F4"/>
+                <stop offset=".2" stop-color="#FF315C"/>
+                <stop offset=".54" stop-color="#65091F"/>
+                <stop offset=".72" stop-color="#16070C"/>
+                <stop offset=".82" stop-color="#FF315C"/>
+                <stop offset="1" stop-color="#22070E"/>
+              </radialGradient>
+              <filter id="glow" x="0" y="0" width="256" height="256" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+                <feGaussianBlur stdDeviation="7"/>
+              </filter>
+            </defs>
+            <circle cx="128" cy="128" r="108" stroke="#FF173D" stroke-dasharray="3 12" stroke-linecap="round" stroke-opacity=".48" stroke-width="2"/>
+            <path d="M82 106V78a46 46 0 0 1 92 0v28" stroke="#FF173D" stroke-linecap="round" stroke-width="26" opacity=".48" filter="url(#glow)"/>
+            <path d="M82 106V78a46 46 0 0 1 92 0v28" stroke="url(#shackle)" stroke-linecap="round" stroke-width="17"/>
+            <rect x="54" y="98" width="148" height="126" rx="22" fill="url(#body)" stroke="#FF315C" stroke-width="5"/>
+            <path d="M68 113h120M68 209h120" stroke="#FF7891" stroke-opacity=".34" stroke-width="2"/>
+            <circle cx="128" cy="151" r="38" fill="#FF173D" opacity=".42" filter="url(#glow)"/>
+            <circle cx="128" cy="151" r="31" fill="url(#eye)" stroke="#FF5473" stroke-width="3"/>
+            <circle cx="128" cy="151" r="8" fill="#FFF6F8"/>
+            <circle cx="125" cy="148" r="3" fill="#FFF"/>
+            <path d="m122 184 6 8 6-8" stroke="#FF7891" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+            <circle cx="70" cy="117" r="4" fill="#FFB2C0"/>
+            <circle cx="186" cy="117" r="4" fill="#FFB2C0"/>
+            <path d="m35 78 7 3-7 3-3 7-3-7-7-3 7-3 3-7 3 7Zm190 101 7 3-7 3-3 7-3-7-7-3 7-3 3-7 3 7Z" fill="#FF5473"/>
+          </svg>
+        </span>
         <span>RED<span class="brand-slash">//</span>LOCK</span>
       </a>
-      <div class="system-status"><i></i> SYSTEM ONLINE <span class="status-divider">|</span> LOCAL GENERATION</div>
+      <div class="system-status">
+        <i></i> SYSTEM ONLINE <span class="status-divider">|</span> LOCAL GENERATION
+      </div>
     </header>
 
     <section class="hero">
@@ -30,64 +774,265 @@
         <p class="eyebrow"><span class="eyebrow-line"></span> GENERATE · STRENGTHEN · SECURE</p>
         <h1>PASSWORD<br><span>GENERATOR</span></h1>
         <p class="hero-subtitle">Create strong credentials. Keep control of your security.</p>
-        <div class="hero-tags"><span>NO ACCOUNT</span><span>NO STORAGE</span><span>INSTANT</span></div>
+        <div class="hero-tags">
+          <span>NO ACCOUNT</span>
+          <span>NO STORAGE</span>
+          <span>INSTANT</span>
+        </div>
       </div>
+
       <div class="lock-scene" aria-hidden="true">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="orbit orbit-a"></div>
+        <div class="orbit orbit-b"></div>
         <div class="lock-shackle"></div>
         <div class="lock-body">
-          <div class="lock-bolt bolt-a"></div><div class="lock-bolt bolt-b"></div>
-          <div class="lock-eye"><div class="eye-core"></div><div class="eye-glint"></div></div>
+          <div class="lock-bolt bolt-a"></div>
+          <div class="lock-bolt bolt-b"></div>
+          <div class="lock-eye">
+            <div class="eye-core"></div>
+          </div>
           <div class="lock-slot"></div>
         </div>
         <div class="lock-base"></div>
-        <span class="scene-cross cross-a">+</span><span class="scene-cross cross-b">+</span>
+        <span class="scene-cross cross-a">+</span>
+        <span class="scene-cross cross-b">+</span>
       </div>
     </section>
 
     <section class="generator-panel">
-      <div class="panel-heading"><span class="panel-icon">⌑</span><span>SECURE PASSWORD CONSOLE</span><span class="panel-code">ENCRYPTION // ACTIVE</span></div>
+      <div class="panel-heading">
+        <span class="panel-icon">⌑</span>
+        <span>SECURE PASSWORD CONSOLE</span>
+        <span class="panel-code">ENCRYPTION // ACTIVE</span>
+      </div>
+
       <div class="password-row">
-        <div class="password-label"><span class="mini-lock">▣</span><span>YOUR PASSWORD</span></div>
+        <div class="password-label">
+          <span class="mini-lock">▣</span>
+          <span>YOUR PASSWORD</span>
+        </div>
         <output id="passwordOutput" class="password-output" aria-live="polite">X7f!qP9#mK2$vB</output>
-        <button id="copyBtn" class="copy-btn" type="button"><span class="copy-symbol">▢</span> COPY</button>
-        <button id="refreshBtn" class="icon-btn" type="button" aria-label="Generate another password" title="Generate another password">↻</button>
+        <button id="copyBtn" class="copy-btn" type="button">
+          <span class="copy-symbol">▢</span> COPY
+        </button>
+        <button id="refreshBtn" class="icon-btn" type="button" aria-label="Generate another password">↻</button>
       </div>
 
       <div class="controls-grid">
         <section class="control-card length-card">
-          <div class="card-title"><span class="red-icon">⌘</span> PASSWORD LENGTH <strong id="lengthValue">16</strong></div>
+          <div class="card-title">
+            <span class="red-icon">⌘</span> PASSWORD LENGTH
+            <strong id="lengthValue">16</strong>
+          </div>
           <input id="lengthSlider" class="range" type="range" min="8" max="64" value="16" />
-          <div class="range-labels"><span>08 CHARACTERS</span><span>64 CHARACTERS</span></div>
+          <div class="range-labels">
+            <span>08 CHARACTERS</span>
+            <span>64 CHARACTERS</span>
+          </div>
         </section>
+
         <section class="control-card">
-          <div class="card-title"><span class="red-icon">◈</span> CHARACTER MODULES</div>
+          <div class="card-title">
+            <span class="red-icon">◈</span> CHARACTER MODULES
+          </div>
           <div class="toggle-grid">
-            <label class="toggle-option"><span class="letter">A</span><span>UPPERCASE<small>A–Z</small></span><input type="checkbox" id="uppercase" checked><i></i></label>
-            <label class="toggle-option"><span class="letter lower">a</span><span>LOWERCASE<small>a–z</small></span><input type="checkbox" id="lowercase" checked><i></i></label>
-            <label class="toggle-option"><span class="letter number">123</span><span>NUMBERS<small>0–9</small></span><input type="checkbox" id="numbers" checked><i></i></label>
-            <label class="toggle-option"><span class="letter symbol">✳</span><span>SYMBOLS<small>! @ # $ %</small></span><input type="checkbox" id="symbols" checked><i></i></label>
+            <label class="toggle-option">
+              <span class="letter">A</span>
+              <span>UPPERCASE<small>A–Z</small></span>
+              <input type="checkbox" id="uppercase" checked>
+              <i></i>
+            </label>
+            <label class="toggle-option">
+              <span class="letter lower">a</span>
+              <span>LOWERCASE<small>a–z</small></span>
+              <input type="checkbox" id="lowercase" checked>
+              <i></i>
+            </label>
+            <label class="toggle-option">
+              <span class="letter number">123</span>
+              <span>NUMBERS<small>0–9</small></span>
+              <input type="checkbox" id="numbers" checked>
+              <i></i>
+            </label>
+            <label class="toggle-option">
+              <span class="letter symbol">✳</span>
+              <span>SYMBOLS<small>! @ # $ %</small></span>
+              <input type="checkbox" id="symbols" checked>
+              <i></i>
+            </label>
           </div>
         </section>
       </div>
 
       <div class="bottom-grid">
         <section class="strength-card">
-          <div class="card-title"><span class="red-icon">▥</span> PASSWORD STRENGTH</div>
-          <div class="strength-track"><span id="strengthFill"></span></div>
-          <div class="strength-meta"><span id="strengthText">STRONG</span><span id="entropyText">GOOD ENTROPY</span></div>
+          <div class="card-title">
+            <span class="red-icon">▥</span> PASSWORD STRENGTH
+          </div>
+          <div class="strength-track">
+            <span id="strengthFill"></span>
+          </div>
+          <div class="strength-meta">
+            <span id="strengthText">STRONG</span>
+            <span id="entropyText">GOOD ENTROPY</span>
+          </div>
         </section>
+
         <button id="generateBtn" class="generate-btn" type="button">
-          <span class="button-sparks">»</span><span class="bolt">ϟ</span><span>GENERATE PASSWORD</span><span class="button-sparks">«</span>
+          <span class="button-sparks">»</span>
+          <span class="bolt">ϟ</span>
+          <span>GENERATE PASSWORD</span>
+          <span class="button-sparks">«</span>
         </button>
       </div>
-      <p id="message" class="message" role="status">Ready. Your password is generated locally in this browser.</p>
+
+      <p id="message" class="message" role="status">
+        Ready. Your password is generated locally in this browser.
+      </p>
     </section>
 
     <footer class="footer">
-      <div><b>◈</b> LOCAL GENERATION</div><div><b>⌑</b> NO DATA STORED</div><div><b>ϟ</b> INSTANT OUTPUT</div><div><b>◆</b> YOUR SECURITY FIRST</div>
+      <div><b>◈</b> LOCAL GENERATION</div>
+      <div><b>⌑</b> NO DATA STORED</div>
+      <div><b>ϟ</b> INSTANT OUTPUT</div>
+      <div><b>◆</b> YOUR SECURITY FIRST</div>
     </footer>
   </main>
-  <script src="script.js"></script>
+
+  <script>
+    const output = document.getElementById('passwordOutput');
+    const slider = document.getElementById('lengthSlider');
+    const lengthValue = document.getElementById('lengthValue');
+    const strengthFill = document.getElementById('strengthFill');
+    const strengthText = document.getElementById('strengthText');
+    const entropyText = document.getElementById('entropyText');
+    const message = document.getElementById('message');
+    const generateBtn = document.getElementById('generateBtn');
+
+    const groups = [
+      { id: 'uppercase', chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' },
+      { id: 'lowercase', chars: 'abcdefghijklmnopqrstuvwxyz' },
+      { id: 'numbers', chars: '0123456789' },
+      { id: 'symbols', chars: '!@#$%^&*()-_=+[]{};:,.?/' }
+    ];
+
+    function secureRandomInt(max) {
+      if (max <= 0) throw new Error('Invalid random range.');
+      const range = 0x100000000;
+      const limit = range - (range % max);
+      const buffer = new Uint32Array(1);
+      let value;
+      do {
+        crypto.getRandomValues(buffer);
+        value = buffer[0];
+      } while (value >= limit);
+      return value % max;
+    }
+
+    function shuffleSecure(items) {
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = secureRandomInt(i + 1);
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+      return items;
+    }
+
+    function selectedGroups() {
+      return groups.filter(group => document.getElementById(group.id).checked);
+    }
+
+    function generatePassword() {
+      const chosen = selectedGroups();
+      if (!chosen.length) {
+        showMessage('Enable at least one character module.', 'error');
+        return;
+      }
+
+      const length = Number(slider.value);
+      const pool = chosen.map(group => group.chars).join('');
+      const chars = chosen.map(group => group.chars[secureRandomInt(group.chars.length)]);
+
+      while (chars.length < length) {
+        chars.push(pool[secureRandomInt(pool.length)]);
+      }
+
+      const password = shuffleSecure(chars).join('');
+
+      output.textContent = password;
+      output.classList.remove('flash', 'glitch');
+      void output.offsetWidth;
+      output.classList.add('flash', 'glitch');
+
+      updateStrength(password.length, pool.length);
+      showMessage('New password generated locally. Nothing was uploaded.', 'success');
+    }
+
+    function updateStrength(length, poolSize) {
+      const entropy = length * Math.log2(poolSize);
+      let level, width, color, detail;
+
+      if (entropy < 40) {
+        level = 'WEAK'; width = '25%'; color = '#ff315c'; detail = 'LOW ENTROPY';
+      } else if (entropy < 60) {
+        level = 'FAIR'; width = '48%'; color = '#ff9b35'; detail = 'MODERATE ENTROPY';
+      } else if (entropy < 80) {
+        level = 'STRONG'; width = '75%'; color = '#c8e94a'; detail = 'GOOD ENTROPY';
+      } else {
+        level = 'VERY STRONG'; width = '100%'; color = '#39f6a0'; detail = 'HIGH ENTROPY';
+      }
+
+      strengthFill.style.width = width;
+      strengthFill.style.background = color;
+      strengthText.textContent = level;
+      strengthText.style.color = color;
+      entropyText.textContent = `${detail} · ~${Math.round(entropy)} BITS`;
+    }
+
+    function showMessage(text, type = '') {
+      message.textContent = text;
+      message.className = `message ${type}`;
+    }
+
+    slider.addEventListener('input', () => {
+      lengthValue.textContent = slider.value;
+    });
+
+    generateBtn.addEventListener('click', () => {
+      generateBtn.classList.add('loading');
+      generatePassword();
+      setTimeout(() => generateBtn.classList.remove('loading'), 350);
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', generatePassword);
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const password = output.textContent;
+      try {
+        await navigator.clipboard.writeText(password);
+        showMessage('Password copied to clipboard.', 'success');
+        const button = document.getElementById('copyBtn');
+        button.innerHTML = '<span class="copy-symbol">✓</span> COPIED';
+        setTimeout(() => {
+          button.innerHTML = '<span class="copy-symbol">▢</span> COPY';
+        }, 1300);
+      } catch {
+        showMessage('Clipboard access unavailable. Select and copy the password manually.', 'error');
+      }
+    });
+
+    groups.forEach(group => {
+      document.getElementById(group.id).addEventListener('change', () => {
+        if (!selectedGroups().length) {
+          document.getElementById(group.id).checked = true;
+          showMessage('At least one character module must stay enabled.', 'error');
+          return;
+        }
+        generatePassword();
+      });
+    });
+
+    // Generate first password on load
+    generatePassword();
+  </script>
 </body>
 </html>
