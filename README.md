@@ -12,8 +12,6 @@ Try the [RED//LOCK Password Generator](https://nadeeem-exe.github.io/REDLOCK/), 
 
 Source: [single-file HTML app](docs/index.html).
 
-Try the [Animated Logo Studio](REDLOCK_Animated_Logo_Studio.html) to preview and customize the REDLOCK logo.
-
 ## Features
 
 - Password lengths from 8 to 64 characters
@@ -98,3 +96,7 @@ python password_web.py
 Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser. The server listens only on your own computer and stops when you press Ctrl+C in the terminal.
 
 The strength indicator is an estimate based on password length and the character pool size; it is not a guarantee of how quickly a password can be guessed.
+
+## BANNER
+
+Open the [Animated Logo Studio](https://nadeeem-exe.github.io/REDLOCK/banner.html) to preview and customize the REDLOCK banner. See the [studio source](REDLOCK_Animated_Logo_Studio.html).

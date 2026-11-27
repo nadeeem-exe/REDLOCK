@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REDLOCK — Animated Logo Studio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap');
+:root{--accent:#ef3b3f;--bg:#0f1115;--speed:1.0s;--glow:22px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#090b0f;color:#f5f6f8;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;padding:24px}
+main{min-width:0;display:flex;flex-direction:column;gap:14px}
+.topline{display:flex;justify-content:space-between;align-items:center;color:#a7abb5;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.stage-wrap{flex:1;min-height:440px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 50%,#1b202a 0%,#0d1016 65%);border:1px solid #262b35;border-radius:18px;padding:22px;overflow:hidden}
+.stage{width:min(100%,1100px);aspect-ratio:3/1;background:var(--bg);display:flex;align-items:center;justify-content:center;gap:3.7%;overflow:hidden;position:relative;isolation:isolate}
+.stage:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.055) 48%,transparent 70%);transform:translateX(-120%);z-index:0;pointer-events:none}
+.lock{width:15.75%;height:auto;flex:none;position:relative;z-index:1;filter:drop-shadow(0 0 var(--glow) color-mix(in srgb,var(--accent),transparent 55%));transform-origin:50% 75%}
+.lock path,.lock rect{stroke:var(--accent);fill:var(--accent)}
+.lock path{fill:none;stroke-width:24;stroke-linecap:round}
+.lock rect{stroke:none}
+.lock .keyhole{fill:var(--bg)}
+.wordmark{position:relative;z-index:1;font-family:'Space Grotesk',Arial,sans-serif;font-size:clamp(34px,11.7vw,128px);font-weight:700;letter-spacing:.035em;line-height:1;color:#fff;white-space:nowrap}
+.wordmark .red{color:var(--accent);text-shadow:0 0 var(--glow) color-mix(in srgb,var(--accent),transparent 50%)}
+.stage[data-effect="reveal"] .lock{animation:lockIn calc(var(--speed)*1.15) cubic-bezier(.2,.8,.2,1) both}
+.stage[data-effect="reveal"] .wordmark{animation:typeIn calc(var(--speed)*1.35) cubic-bezier(.2,.8,.2,1) .2s both}
+.stage[data-effect="pulse"] .lock{animation:pulse calc(var(--speed)*2.2) ease-in-out infinite}
+.stage[data-effect="pulse"] .wordmark{animation:wordPulse calc(var(--speed)*2.2) ease-in-out infinite}
+.stage[data-effect="sweep"]:before{animation:sweep calc(var(--speed)*2.4) ease-in-out infinite}
+.stage[data-effect="sweep"] .lock{animation:lockFloat calc(var(--speed)*2.4) ease-in-out infinite}
+.stage[data-effect="sweep"] .wordmark{animation:wordFloat calc(var(--speed)*2.4) ease-in-out infinite}
+.stage.paused *,.stage.paused:before{animation-play-state:paused!important}
+@keyframes lockIn{0%{opacity:0;transform:translateY(36px) scale(.72) rotate(-9deg)}65%{opacity:1;transform:translateY(-5px) scale(1.04) rotate(2deg)}100%{opacity:1;transform:none}}
+@keyframes typeIn{0%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(18px)}100%{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
+@keyframes pulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--accent),transparent 75%))}50%{transform:scale(1.055);filter:drop-shadow(0 0 var(--glow) var(--accent))}}
+@keyframes wordPulse{0%,100%{letter-spacing:.035em}50%{letter-spacing:.055em}}
+@keyframes sweep{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
+@keyframes lockFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(-2deg)}}
+@keyframes wordFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+footer{color:#707783;font-size:12px;display:flex;justify-content:space-between}
+.panel{background:#11151c;border:1px solid #262b35;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:18px;height:max-content}
+.panel h1{font-size:16px;margin:0;letter-spacing:.02em}
+.panel p{font-size:12px;color:#8f96a3;line-height:1.5;margin:-10px 0 0}
+.group{display:grid;gap:9px}
+.group label,.labelrow{font-size:12px;color:#c4c8d0;display:flex;justify-content:space-between;align-items:center}
+button,select,input{font:inherit}
+select,button{border:1px solid #343b48;background:#1a202a;color:#f4f5f7;border-radius:9px;padding:10px 11px}
+select{width:100%;cursor:pointer}
+input[type=color]{width:42px;height:30px;border:0;background:none;padding:0;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{cursor:pointer;font-size:12px;font-weight:650;transition:background .2s,border-color .2s}
+button:hover{background:#262e3b;border-color:#596477}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{filter:brightness(1.1)}
+.hint{border-top:1px solid #282e38;padding-top:14px;color:#7e8795;font-size:11px;line-height:1.55}
+@media(max-width:800px){body{grid-template-columns:1fr;padding:12px}.stage-wrap{min-height:300px}.panel{display:grid;grid-template-columns:1fr 1fr}.panel h1,.panel p,.hint{grid-column:1/-1}}
+@media(max-width:480px){.panel{display:flex}.stage{gap:3%;}.wordmark{font-size:clamp(26px,10vw,48px)}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topline"><span>REDLOCK / Motion identity</span><span>1500 × 500 · Logo preview</span></div>
+  <section class="stage-wrap" aria-label="Animated logo preview">
+    <div class="stage" id="stage" data-effect="reveal">
+      <svg class="lock" viewBox="0 0 200 240" role="img" aria-label="Red padlock">
+        <path d="M52 108 V78 A48 48 0 0 1 148 78 V108"/>
+        <rect x="16" y="100" width="168" height="130" rx="26"/>
+        <circle class="keyhole" cx="100" cy="154" r="17"/>
+        <path class="keyhole" d="M91 162 L109 162 L113 198 L87 198 Z"/>
+      </svg>
+      <div class="wordmark"><span class="red">RED</span>LOCK</div>
+    </div>
+  </section>
+  <footer><span>Animated logo concept</span><span>Use the controls to customize motion</span></footer>
+</main>
+<aside class="panel">
+  <h1>Motion controls</h1>
+  <p>Customize the REDLOCK banner and preview the animation live.</p>
+  <div class="group">
+    <label for="effect">Animation style</label>
+    <select id="effect"><option value="reveal">Entrance reveal</option><option value="pulse">Pulse / breathe</option><option value="sweep">Light sweep</option></select>
+  </div>
+  <div class="group">
+    <label for="accent">Accent color <input id="accent" type="color" value="#ef3b3f" aria-label="Accent color"></label>
+  </div>
+  <div class="group">
+    <div class="labelrow"><label for="speed">Animation speed</label><output id="speedOut">1.0×</output></div>
+    <input id="speed" type="range" min=".5" max="2" step=".1" value="1">
+  </div>
+  <div class="group">
+    <div class="labelrow"><label for="glow">Glow intensity</label><output id="glowOut">22px</output></div>
+    <input id="glow" type="range" min="0" max="45" step="1" value="22">
+  </div>
+  <div class="group">
+    <label for="background">Background</label>
+    <select id="background"><option value="#0f1115">Midnight black</option><option value="#171b24">Graphite</option><option value="#ffffff">White</option><option value="#101f2b">Deep navy</option></select>
+  </div>
+  <div class="actions">
+    <button class="primary" id="play">Pause</button>
+    <button id="replay">Replay</button>
+  </div>
+  <button id="reset">Reset settings</button>
+  <div class="hint">Tip: “Entrance reveal” is best for a logo intro. “Pulse” works well for a looping screen, while “Light sweep” adds a subtle polished pass.</div>
+</aside>
+<script>
+const stage=document.getElementById('stage');
+const effect=document.getElementById('effect');
+const accent=document.getElementById('accent');
+const speed=document.getElementById('speed');
+const glow=document.getElementById('glow');
+const background=document.getElementById('background');
+const play=document.getElementById('play');
+function replay(){stage.classList.remove('paused');stage.style.animation='none';void stage.offsetWidth;stage.style.animation='';stage.querySelectorAll('*').forEach(el=>{el.style.animation='none';void el.offsetWidth;el.style.animation=''});play.textContent='Pause'}
+effect.addEventListener('change',()=>{stage.dataset.effect=effect.value;replay()});
+accent.addEventListener('input',()=>document.documentElement.style.setProperty('--accent',accent.value));
+speed.addEventListener('input',()=>{document.documentElement.style.setProperty('--speed',(1/Number(speed.value))+'s');document.getElementById('speedOut').value=Number(speed.value).toFixed(1)+'×'});
+glow.addEventListener('input',()=>{document.documentElement.style.setProperty('--glow',glow.value+'px');document.getElementById('glowOut').value=glow.value+'px'});
+background.addEventListener('change',()=>{document.documentElement.style.setProperty('--bg',background.value);document.querySelectorAll('.keyhole').forEach(el=>el.style.fill=background.value)});
+play.addEventListener('click',()=>{stage.classList.toggle('paused');play.textContent=stage.classList.contains('paused')?'Play':'Pause'});
+document.getElementById('replay').addEventListener('click',replay);
+document.getElementById('reset').addEventListener('click',()=>{effect.value='reveal';accent.value='#ef3b3f';speed.value='1';glow.value='22';background.value='#0f1115';effect.dispatchEvent(new Event('change'));accent.dispatchEvent(new Event('input'));speed.dispatchEvent(new Event('input'));glow.dispatchEvent(new Event('input'));background.dispatchEvent(new Event('change'));replay()});
+</script>
+</body>
+</html>
