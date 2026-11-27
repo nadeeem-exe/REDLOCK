@@ -12,6 +12,8 @@ Try the [RED//LOCK Password Generator](https://nadeeem-exe.github.io/REDLOCK/), 
 
 Source: [single-file HTML app](docs/index.html).
 
+Try the [Animated Logo Studio](REDLOCK_Animated_Logo_Studio.html) to preview and customize the REDLOCK logo.
+
 ## Features
 
 - Password lengths from 8 to 64 characters
