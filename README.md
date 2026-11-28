@@ -26,7 +26,7 @@ A privacy-focused password generator with desktop, CLI, and browser-based interf
 - 🌑 Red-and-black cyberpunk interface.
 - 🌐 Browser app hosted on GitHub Pages.
 
-## Project Vision
+## 🔭 Project Vision
 
 REDLOCK aims to make strong passwords the easy, privacy-conscious choice. A strength meter is already included to provide an estimate based on password length and character pool size; it is guidance, not a guarantee. Future ideas include passphrase generation and, only if it can be designed to protect user privacy, an optional breach-check feature.
 
