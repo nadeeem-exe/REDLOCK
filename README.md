@@ -1,3 +1,5 @@
+![Animated REDLOCK security header](redlock-header.svg)
+
 <h1><img src="red-lock-icon.png" alt="" width="48" height="48" /> RED//LOCK</h1>
 
 Generate strong passwords in one click and keep control of your security.
