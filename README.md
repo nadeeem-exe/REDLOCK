@@ -1,10 +1,32 @@
 <h1><img src="red-lock-icon.png" alt="" width="48" height="48" /> RED//LOCK</h1>
 
-Forge unbreakable digital armor in one click.
+Generate strong passwords in one click and keep control of your security.
 
 No more weak passwords. Only pure chaos and strength. 🔥💻
 
-A beginner-friendly password generator with desktop, CLI, and web interfaces. It uses Python's `secrets` module to generate passwords with lowercase and uppercase letters, numbers, and special characters.
+A privacy-focused password generator with desktop, CLI, and browser-based interfaces. The Python versions use Python's `secrets` module; the browser app uses `crypto.getRandomValues`. Choose the length and character types that fit your needs.
+
+## Project Objectives
+
+- Generate strong, random passwords with one click.
+- Help users avoid weak or reused passwords.
+- Let users choose password length and whether to include uppercase letters, lowercase letters, numbers, and symbols.
+- Use cryptographically secure randomness instead of predictable generators.
+- Keep browser-generated passwords on your device: they are not stored or sent to a server.
+
+## Key Highlights
+
+- ⚡ One-click generation with no sign-up.
+- 🎛️ Adjustable password length and character sets.
+- 🔐 Secure randomness using Python `secrets` or browser `crypto.getRandomValues`, depending on the interface.
+- 🧠 Browser-generated passwords are not stored or transmitted by the app.
+- 📋 Copy generated passwords to the clipboard.
+- 🌑 Red-and-black cyberpunk interface.
+- 🌐 Browser app hosted on GitHub Pages.
+
+## Project Vision
+
+REDLOCK aims to make strong passwords the easy, privacy-conscious choice. A strength meter is already included to provide an estimate based on password length and character pool size; it is guidance, not a guarantee. Future ideas include passphrase generation and, only if it can be designed to protect user privacy, an optional breach-check feature.
 
 ## Live Demo
 
