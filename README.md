@@ -44,6 +44,8 @@ Source: [single-file HTML app](docs/index.html).
 
 ## Requirements
 
+![Animated REDLOCK requirements banner](redlock-requirements.svg)
+
 - Python 3.8 or newer
 - Tkinter
 - `pyperclip` (installed from `requirements.txt`)
