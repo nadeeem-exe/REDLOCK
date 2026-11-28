@@ -2,6 +2,7 @@ import math
 from typing import Tuple
 
 from flask import Flask, Response, jsonify, render_template_string, request
+from werkzeug.exceptions import BadRequest
 
 from password_core import CHARACTER_ALPHABET, MAX_LENGTH, MIN_LENGTH, generate_password
 
@@ -88,8 +89,18 @@ def index() -> str:
 
 @app.post("/api/generate")
 def generate() -> Tuple[Response, int]:
-    data = request.get_json()
-    length = data.get("length") if isinstance(data, dict) else None
+    if not request.is_json:
+        return jsonify(error="Content-Type must be application/json."), 415
+
+    try:
+        data = request.get_json()
+    except BadRequest:
+        return jsonify(error="Request body must be valid JSON."), 400
+
+    if not isinstance(data, dict):
+        return jsonify(error="Request body must be a JSON object."), 400
+
+    length = data.get("length")
     if isinstance(length, bool) or not isinstance(length, int):
         return jsonify(error="Length must be an integer."), 400
     if not MIN_LENGTH <= length <= MAX_LENGTH:
