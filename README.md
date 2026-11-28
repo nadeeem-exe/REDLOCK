@@ -36,7 +36,7 @@ Try the [RED//LOCK Password Generator](https://nadeeem-exe.github.io/REDLOCK/), 
 
 Source: [single-file HTML app](docs/index.html).
 
-## Features
+## 🛠️ Features
 
 - Password lengths from 8 to 64 characters
 - At least one character from each supported character group
