@@ -120,3 +120,5 @@ python password_web.py
 Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser. The server listens only on your own computer and stops when you press Ctrl+C in the terminal.
 
 The strength indicator is an estimate based on password length and the character pool size; it is not a guarantee of how quickly a password can be guessed.
+
+![Animated REDLOCK technologies-used banner](redlock-technologies.svg)
